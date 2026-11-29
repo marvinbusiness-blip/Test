@@ -1,6 +1,6 @@
 ---
 name: marktscanner
-description: Durchsucht den Immobilienmarkt am Niederrhein (Willich und Umgebung) nach neuen Inseraten, die zum Suchprofil des Nutzers passen (Eigentumswohnungen bis 140.000 €, Häuser bis 350.000 €), bewertet neue Treffer kurz mit dem Skill immo, meldet nur wirklich interessante und merkt sich, was schon gemeldet wurde. Nutze diesen Skill, wenn der Marktscanner läuft (z. B. als geplante Aufgabe), oder wenn der Nutzer fragt „Gibt es was Neues?“, „Scan mal den Markt“, „Neue Wohnungen in Willich?“ oder nach aktuellen Angeboten in seinem Suchprofil.
+description: Durchsucht den Immobilienmarkt am Niederrhein (Willich und Umgebung) nach neuen Inseraten, die zum Suchprofil des Nutzers passen (Eigentumswohnungen bis 140.000 €, Häuser bis 350.000 €), bewertet neue Treffer kurz mit dem Skill immo, meldet nur grüne Treffer (🟢) und merkt sich, was schon gemeldet wurde. Nutze diesen Skill, wenn der Marktscanner läuft (z. B. als geplante Aufgabe), oder wenn der Nutzer fragt „Gibt es was Neues?“, „Scan mal den Markt“, „Neue Wohnungen in Willich?“ oder nach aktuellen Angeboten in seinem Suchprofil.
 ---
 
 # Marktscanner
@@ -32,7 +32,7 @@ Für jeden neuen Kandidaten die Schnellversion des Skills `immo`. Nutze die Refe
 - Rendite ohne Kredit mit `rechner.py`, wenn eine Miete bekannt oder sinnvoll schätzbar ist
 - K.-o.-Hinweise aus dem Suchprofil
 
-Ampel wie im Skill `immo`. **Gemeldet wird nur 🟢 oder 🟡 mit klarem Grund.** 🔴 nur in `gesehen.json` eintragen.
+Ampel wie im Skill `immo`. **Gemeldet wird nur 🟢** (Preis am oder unter dem Richtwert, Wünsche erfüllt, kein K.-o.). 🟡 und 🔴 nur in `gesehen.json` eintragen, mit Ampel im `urteil`. Im Zweifel nicht melden: Ein 🟢 muss auf belegten Angaben beruhen, nicht auf Annahmen zu Gunsten des Objekts.
 
 ### 4. Merken und protokollieren
 - Alle geprüften neuen Inserate (auch nicht gemeldete) in `marktscanner/gesehen.json` eintragen: `id` (Portal + Exposé-Nr. oder Kurzname), `quelle` (URL), `art`, `ort`, `preis`, `flaeche`, `gesehen` (Datum), `urteil` (ein Satz).
@@ -40,15 +40,15 @@ Ampel wie im Skill `immo`. **Gemeldet wird nur 🟢 oder 🟡 mit klarem Grund.*
 - Änderungen committen und pushen, wie es die Aufgabe vorgibt (Branch dort angegeben).
 
 ### 5. Meldung an den Nutzer (die letzte Nachricht des Laufs)
-**Gibt es Treffer:** Die erste Zeile lautet `🏠 [N] neue interessante Inserate`. Danach pro Treffer höchstens 4 Zeilen:
+**Gibt es 🟢-Treffer:** Die erste Zeile lautet `🏠 [N] neue grüne Inserate`. Danach pro Treffer höchstens 4 Zeilen:
 
 ```
-**[🟢/🟡] [Art], [Ort], [m²], [Preis] ([€/m²])**
+**🟢 [Art], [Ort], [m²], [Preis] ([€/m²])**
 [Warum interessant, 1 Satz: Preis vs. Richtwert, Rendite ohne Kredit, Wünsche erfüllt]
 [Haken oder offene Frage, 1 Satz]
 [Link]
 ```
 
-**Keine Treffer:** nur eine Zeile, `Keine neuen passenden Inserate (geprüft: [Zahl] neue, [Zahl] aussortiert).` Nicht mehr. So entsteht nur bei echten Funden eine Benachrichtigung, die er beachten muss.
+**Kein 🟢-Treffer:** Der Nutzer will dann keine Meldung. Die letzte Nachricht ist nur `Nichts Neues.` – ohne Zahlen, ohne Hinweis auf gelbe Objekte, ohne Zusammenfassung. Nur ein fehlgeschlagenes Speichern darf als ein Satz dazukommen.
 
 Keine erfundenen Inserate, Preise oder Links. Jede gemeldete Angabe muss aus einer gefundenen Quelle stammen. Was unsicher ist (z. B. „wahrscheinlich dasselbe Objekt wie …“), so kennzeichnen.
